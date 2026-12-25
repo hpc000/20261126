@@ -1,18 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>雪人大冒險</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.2/lib/p5.min.js"></script>
+</head>
+<body>
+  <div id="hud-bar" class="hud-bar hidden">
+    <div id="hud-level" class="hud-pill">第 1 / 3 關</div>
+    <div id="hud-progress" class="hud-pill">本關答對：0 / 2</div>
+    <div id="hud-hearts" class="hud-hearts" aria-label="生命值"></div>
+    <button id="back-lobby-btn" class="hud-btn" type="button">回大廳</button>
+  </div>
 
-    <title>Sketch</title>
+  <div id="lobby-overlay" class="lobby-fullscreen">
+    <div class="lobby-inner">
+      <h1 class="lobby-title">雪人大冒險</h1>
+      <p class="lobby-subtitle">跟著小天使一起穿越三關，打敗算數怪物、開啟出口門前往下一關！</p>
 
-    <link rel="stylesheet" type="text/css" href="style.css">
+      <div class="lobby-guide-grid">
+        <div class="guide-card">
+          <h3>操作方式</h3>
+          <p>電腦：← → / A D 移動、↑ / W 跳躍、ESC 回大廳</p>
+          <p>手機：使用畫面下方方向鍵與跳躍鍵</p>
+        </div>
+        <div class="guide-card">
+          <h3>關卡規則</h3>
+          <p>每關共有 5 顆愛心，靠近怪物會觸發算數測驗。</p>
+          <p>本關答對 2 題即可解鎖右下角出口門。</p>
+        </div>
+        <div class="guide-card">
+          <h3>小天使提示</h3>
+          <p>作答時小天使會在旁邊提供解題小撇步；答錯時角色與天使會短暫進入倒地／受擊狀態並扣 1 顆心。</p>
+        </div>
+      </div>
 
-    <script src="libraries/p5.min.js"></script>
-    <script src="libraries/p5.sound.min.js"></script>
-  </head>
+      <button id="start-btn" class="lobby-start-btn" type="button">開始冒險</button>
+    </div>
+  </div>
 
-  <body>
-    <script src="sketch.js"></script>
-  </body>
+  <div id="gameover-modal" class="overlay-modal hidden">
+    <div class="modal-card">
+      <h2>愛心用完囉！</h2>
+      <div id="gameover-summary" class="summary-box"></div>
+      <div class="modal-actions">
+        <button id="retry-btn" class="primary-btn" type="button">再挑戰一次</button>
+        <button id="gameover-home-btn" class="secondary-btn" type="button">回大廳</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="victory-modal" class="overlay-modal hidden">
+    <div class="modal-card">
+      <h2>恭喜通關！</h2>
+      <p class="modal-desc">你成功通過全部關卡啦！</p>
+      <div class="modal-actions">
+        <button id="view-score-btn" class="primary-btn" type="button">查看成績單</button>
+        <button id="victory-home-btn" class="secondary-btn" type="button">回大廳</button>
+      </div>
+      <div id="score-detail-panel" class="score-panel hidden"></div>
+    </div>
+  </div>
+
+  <div id="mobile-controls" class="mobile-controls">
+    <div class="move-group">
+      <button id="btn-left" type="button" aria-label="向左走">◀</button>
+      <button id="btn-right" type="button" aria-label="向右走">▶</button>
+    </div>
+    <button id="btn-jump" type="button" aria-label="跳躍">▲</button>
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
 </html>
